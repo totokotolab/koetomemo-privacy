@@ -21,7 +21,7 @@
   <dt>Provider</dt><dd>Toto &amp; Koto Lab</dd>
   <dt>Contact</dt><dd><a href="mailto:totokotolab@gmail.com">totokotolab@gmail.com</a></dd>
   <dt>Effective date</dt><dd><time datetime="2026-10-29" data-policy-effective>October 29, 2026</time></dd>
-  <dt>Last updated</dt><dd><time datetime="2026-10-29" data-policy-updated>October 29, 2026</time></dd>
+  <dt>Last updated</dt><dd><time datetime="2026-11-30" data-policy-updated>November 30, 2026</time></dd>
 </dl>
 
 <p>This policy explains what information the Android app Koeto Memo (Japanese name: コエトメモ; "the app"; application ID: com.totokotolab.koetomemo) stores, where it is stored, and what it is used for.</p>
@@ -46,6 +46,7 @@
     <tr><td>Order and widget settings</td><td data-label="What it is">The order of the sticky notes, and the memo chosen for a home-screen widget</td><td data-label="Why">For display</td></tr>
     <tr><td>Settings</td><td data-label="What it is">Display language and text size</td><td data-label="Why">For display</td></tr>
     <tr><td>Trial and purchase records</td><td data-label="What it is">When the free trial started, check values used so the trial cannot be extended by turning the device clock back (such as the last time checked), a mark showing the first-launch introduction was shown, and whether you have purchased</td><td data-label="Why">To decide the trial period and purchase status</td></tr>
+    <tr><td>Purchase reference</td><td data-label="What it is">The order ID and purchase date and time returned by Google Play (one latest confirmed purchase)</td><td data-label="Why">To help you check an order or make an inquiry; not used to determine purchase entitlement</td></tr>
     <tr><td>Failure records</td><td data-label="What it is">The kind and number of a transcription failure, per memo (no memo or audio content)</td><td data-label="Why">To retry and to investigate problems</td></tr>
   </tbody>
 </table>
@@ -80,9 +81,11 @@
   <li><strong>After the trial ends, a one-time purchase is required to create new memos or edit memos</strong> (fixing the text of a voice memo and re-running transcription count as editing). The price is shown in Google Play. There are <strong>no ads, subscriptions or automatic charges</strong>.</li>
   <li>After the trial ends without a purchase, you can still <strong>view saved memos, play recordings, delete memos one by one, reorder them, and use widgets to display memos and choose which memo to show.</strong></li>
   <li>Purchase, payment and purchase records are handled by <strong>Google Play</strong>. Payment details such as card numbers are not passed to the app.</li>
-  <li>To check whether you have purchased, the app <strong>queries Google Play</strong> (the app uses the Google Play Billing Library provided by Google). The app receives the purchase state from Google Play, and sends the information used to confirm the purchase (the purchase token) only back to Google Play for the confirmation step; it does not store it on your device or send it to the developer. On your device it stores only a "purchased or not" record. Google's terms apply to the information Google handles when confirming a purchase and when the Billing Library communicates with Google Play.</li>
-  <li>With the same Google account, you can restore your purchase after reinstalling or on another device using "Restore purchase". Memos and recordings are not restored (section 8).</li>
+  <li>To check whether you have purchased, the app <strong>queries Google Play</strong> (the app uses the Google Play Billing Library provided by Google). The app receives the purchase state from Google Play, and sends the information used to confirm the purchase (the purchase token) only back to Google Play for the confirmation step; it does not store it on your device or send it to the developer. The app stores your purchase status on your device. Separately, it stores the order ID and purchase date and time returned by Google Play for one latest confirmed purchase, as a reference for inquiries. This reference is not used to determine your entitlement and is not sent to the developer automatically. The order ID is copied to your device’s clipboard only when you press “Copy order ID”. You choose whether to include it in an inquiry. Google's terms apply to the information Google handles when confirming a purchase and when the Billing Library communicates with Google Play.</li>
+  <li>With the same Google account, you can restore your purchase after reinstalling or on another device using "Restore purchase". Memos, recordings and settings are not restored (section 8). Depending on the connection or service status, you may need to try again later.</li>
 </ul>
+
+<p>The current test version includes “Try demo” in Settings, which lets you try the app without a purchase after the free trial ends. Memos and recordings created or edited in the demo remain. Leaving the demo does not mark the app as purchased.</p>
 
 <h2>7. Network use</h2>
 <p>The app <strong>does not communicate with any developer server.</strong> Network communication may occur only:</p>
@@ -95,7 +98,7 @@
 
 <h2>8. Backup, changing phones and reinstalling</h2>
 <ul>
-  <li>The app is configured so that memos, recordings and settings are <strong>excluded from Android cloud backup and device-to-device transfer</strong>.</li>
+  <li>The app is configured so that memos, recordings, settings and the purchase reference are <strong>excluded from Android cloud backup and device-to-device transfer</strong>.</li>
   <li>As a result, when you change phones or reinstall, <strong>memos and recordings are not carried over</strong>. The app <strong>currently has no feature to move memos to another device</strong>. Please note down anything you need beforehand.</li>
   <li>We have not verified how manufacturer-specific migration tools treat this setting. Behavior may differ by manufacturer and model.</li>
   <li>Your purchase can be restored with the same Google account using "Restore purchase".</li>
@@ -104,8 +107,9 @@
 <h2>9. Retention and deletion</h2>
 <ul>
   <li>Memos stay on your device until you delete them.</li>
+  <li>The purchase reference is kept until you clear the app’s data or uninstall the app. It is replaced if a newer confirmed purchase is retrieved. It may be retrieved again after reinstallation if Google Play returns a valid purchase for the same Google account.</li>
   <li>To delete a memo, press <strong>"Remove" (はがす)</strong> on that memo and confirm. It is deleted immediately, <strong>together with its recording, and this cannot be undone.</strong></li>
-  <li><strong>Uninstalling</strong> the app, or <strong>clearing its data</strong> in your device settings, removes everything the app stored (memos, recordings, settings and trial records). Your purchase entitlement remains with Google Play.</li>
+  <li><strong>Uninstalling</strong> the app, or <strong>clearing its data</strong> in your device settings, removes everything the app stored (memos, recordings, settings, trial records and the purchase reference). Your purchase entitlement remains with Google Play.</li>
   <li>The developer does not hold your memos or recordings, so there is nothing to ask the developer to delete.</li>
 </ul>
 
